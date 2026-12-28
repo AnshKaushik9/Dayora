@@ -31,12 +31,13 @@ class AccountRuntime extends ChangeNotifier {
   /// False when only Google can confirm this account.
   bool get hasPassword => gateway?.hasPassword ?? true;
 
-  /// What the profile says about Google.
-  String get googleState => gateway?.googleLinked ?? false
+  /// What the profile says about Google. Null when this build doesn't offer it
+  /// and the account doesn't use it.
+  String? get googleState => gateway?.googleLinked ?? false
       ? 'Linked to this account'
       : gateway?.googleReady ?? false
       ? 'Not linked to this account'
-      : 'Google Sign-In unavailable';
+      : null;
 
   /// Devices that are signed in. Null without a server.
   DeviceSessions? get sessions => _sessions;

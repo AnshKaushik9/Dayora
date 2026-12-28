@@ -11,7 +11,7 @@ Planned as 1.0.0, the first public version.
 - Notes and checklists with colours, labels, pictures, search, archive and 30 days in Deleted
 - Reminders with priorities, repetition and history
 - Alarms with their own ringing screen, Snooze and repetition
-- Accounts with email or Google, list of active sessions, deletion of the account
+- Accounts with email, list of active sessions, deletion of the account
 - Work without a connection, synchronization between devices, and a choice when two devices changed the same text
 - Choice of the device on which alarms ring
 - Five themes and Follow system

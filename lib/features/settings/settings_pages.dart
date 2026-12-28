@@ -566,11 +566,12 @@ class _SettingsBody extends ConsumerWidget {
             () => context.go('/settings/profile/sessions'),
             'Devices signed in to your account',
           ),
-          RowTile(
-            icon: Icons.account_circle_outlined,
-            title: 'Google account',
-            subtitle: runtime.googleState,
-          ),
+          if (runtime.googleState case final google?)
+            RowTile(
+              icon: Icons.account_circle_outlined,
+              title: 'Google account',
+              subtitle: google,
+            ),
         ]),
         caption('Your data'),
         group([

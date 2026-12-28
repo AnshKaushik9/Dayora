@@ -587,7 +587,7 @@ class SupabaseAccountGateway implements AuthGateway {
         flow?['mode'] != (recovery ? 'recover' : 'verify')) {
       throw AuthNotice(
         recovery
-            ? 'This recovery request has expired. Request a new link to continue.'
+            ? 'This recovery request has expired. Request a new code to continue.'
             : 'This verification request has expired. Request a new code to continue.',
       );
     }

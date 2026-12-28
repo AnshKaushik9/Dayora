@@ -165,7 +165,7 @@ enum AuthStep {
   sendVerification('Couldn’t send a new code. Please try again.'),
   sendRecovery('Couldn’t send reset instructions. Please try again.'),
   confirm('Couldn’t verify this code. Please try again.'),
-  link('This link can’t be used. Request a new link to continue.'),
+  link('This link can’t be used. Request a new code to continue.'),
   password('Couldn’t update your password. Please try again.'),
   other('Couldn’t complete this request. Please try again.');
 
@@ -183,7 +183,7 @@ String explainAuth(Object error, AuthStep step) => switch (failureOf(error)) {
     'Choose a password that’s different from your current one.',
   Failure.proof => switch (step) {
     AuthStep.link || AuthStep.password =>
-      'This reset link has expired. Request a new link to continue.',
+      'This reset code has expired. Request a new code to continue.',
     _ =>
       'This code is incorrect or has expired. Check it or request a new one.',
   },
@@ -196,7 +196,7 @@ String explainAuth(Object error, AuthStep step) => switch (failureOf(error)) {
   Failure.session when step == AuthStep.signIn || step == AuthStep.google =>
     step.failed,
   Failure.session when step == AuthStep.password || step == AuthStep.link =>
-    'This reset link has expired. Request a new link to continue.',
+    'This reset code has expired. Request a new code to continue.',
   _ => explain(error, step.failed),
 };
 

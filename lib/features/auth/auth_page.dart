@@ -70,7 +70,7 @@ class _AuthenticationPageState extends ConsumerState<AuthenticationPage> {
         if (session.phase == SessionPhase.reset) {
           context.go('/auth/reset');
         } else if (session.phase == SessionPhase.recover) {
-          // The recovery page offers a new link.
+          // The recovery page offers a new code.
           context.go('/auth/recover');
         } else if (session.signedIn) {
           final refused = session.error;
@@ -152,11 +152,11 @@ class _AuthenticationPageState extends ConsumerState<AuthenticationPage> {
           ),
           AuthView.forgot => (
             'Forgot password?',
-            'Enter your email address and we’ll send you a link to reset your password.',
+            'Enter your email address and we’ll send you a code to reset your password.',
           ),
           AuthView.recover => (
             'Check your inbox',
-            'Enter your recovery code, or open the approved link on this device.',
+            'We’ve sent a recovery code to your email address.',
           ),
           AuthView.reset => (
             'Create a new password',
@@ -484,7 +484,9 @@ class _AuthenticationPageState extends ConsumerState<AuthenticationPage> {
             answer,
           ],
         ),
-      if (view == AuthView.welcome || view == AuthView.login || signUp)
+      // Without a client of Google in the build, email is the only way in.
+      if ((view == AuthView.welcome || view == AuthView.login || signUp) &&
+          (model.gateway?.googleReady ?? false)) ...[
         LayoutBuilder(
           builder: (_, area) => Row(
             spacing: 12,
@@ -503,26 +505,18 @@ class _AuthenticationPageState extends ConsumerState<AuthenticationPage> {
             ],
           ),
         ),
-      if (view == AuthView.welcome || view == AuthView.login || signUp)
-        if (model.gateway?.googleReady ?? false)
-          ActionButton(
-            'Continue with Google',
-            () {
-              FocusManager.instance.primaryFocus?.unfocus();
-              model.google();
-            },
-            loading: under(AuthStep.google),
-            leading: const GoogleMark(),
-            kind: ActionKind.outlined,
-            hero: true,
-          )
-        else
-          const ActionButton(
-            'Google Sign-In unavailable',
-            null,
-            kind: ActionKind.outlined,
-            hero: true,
-          ),
+        ActionButton(
+          'Continue with Google',
+          () {
+            FocusManager.instance.primaryFocus?.unfocus();
+            model.google();
+          },
+          loading: under(AuthStep.google),
+          leading: const GoogleMark(),
+          kind: ActionKind.outlined,
+          hero: true,
+        ),
+      ],
       if (view == AuthView.verify)
         _ResendButton(
           'Resend verification',
@@ -532,7 +526,7 @@ class _AuthenticationPageState extends ConsumerState<AuthenticationPage> {
         ),
       if (view == AuthView.recover)
         _ResendButton(
-          'Request new link',
+          'Request new code',
           model,
           () => model.forgot(model.email),
           loading: under(AuthStep.sendRecovery),

@@ -85,6 +85,9 @@ void main() {
     t,
   ) async {
     final scope = await open(t, '/settings/profile');
+    // Without Google in the build and the account, there is no row for it.
+    expect(find.text('Active sessions'), findsOneWidget);
+    expect(find.textContaining('Google'), findsNothing);
     for (final look in Appearance.values.skip(1)) {
       scope.read(appearanceProvider.notifier).select(look);
       await t.pumpAndSettle();

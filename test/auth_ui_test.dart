@@ -13,8 +13,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _Gateway implements AuthGateway {
+  _Gateway([this.googleReady = true]);
+
   @override
-  bool get googleReady => true;
+  final bool googleReady;
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
@@ -51,8 +53,10 @@ void main() {
     AuthView view, {
     Palette palette = Palette.light,
     void Function(SessionController)? set,
+    bool google = true,
   }) async {
-    final model = SessionController(_Gateway())..email = 'casey@example.com';
+    final model = SessionController(_Gateway(google))
+      ..email = 'casey@example.com';
     addTearDown(model.dispose);
     set?.call(model);
     await t.pumpWidget(
@@ -178,6 +182,33 @@ void main() {
     await t.pump(const Duration(milliseconds: 50));
     expect(find.byType(Spinner), findsNothing);
     expect(look(), before);
+  });
+
+  testWidgets('a build without Google shows no trace of it', (t) async {
+    for (final size in const [Size(393, 852), Size(320, 568)]) {
+      phone(t, size);
+      for (final (view, button) in [
+        (AuthView.welcome, null),
+        (AuthView.login, 'Log in'),
+        (AuthView.register, 'Create account'),
+      ]) {
+        await show(t, view);
+        expect(find.byType(Divider), findsNWidgets(2), reason: view.name);
+        final width = t.getRect(find.byType(ActionButton).first);
+        await show(t, view, google: false);
+        expect(find.textContaining('Google'), findsNothing, reason: view.name);
+        expect(find.text('or continue with'), findsNothing);
+        expect(find.byType(Divider), findsNothing);
+        // What stays keeps its size and stays centred.
+        final rest = t.getRect(find.byType(ActionButton).first);
+        expect((rest.left, rest.right), (width.left, width.right));
+        expect(rest.center.dx, moreOrLessEquals(size.width / 2));
+        if (button != null) {
+          expect(find.widgetWithText(ActionButton, button), findsOneWidget);
+        }
+        expect(t.takeException(), isNull);
+      }
+    }
   });
 
   testWidgets('an error takes the place of the advice', (t) async {

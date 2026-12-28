@@ -392,7 +392,7 @@ class SessionEnded extends AuthNotice {
 /// A recovery that can only be continued with a new request.
 class LinkExpired extends AuthNotice {
   const LinkExpired()
-    : super('This reset link has expired. Request a new link to continue.');
+    : super('This reset code has expired. Request a new code to continue.');
 }
 
 final sessionProvider = Provider<SessionController>((ref) {

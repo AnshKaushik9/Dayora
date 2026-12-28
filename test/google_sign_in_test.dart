@@ -22,8 +22,9 @@ class FakeChooser extends GoogleAccountChooser {
   Object? problem;
   String account = 'google-a';
   int asked = 0;
+  bool ready = true;
   @override
-  bool get configured => true;
+  bool get configured => ready;
   @override
   Future<GoogleProof> choose() async {
     asked++;
@@ -247,6 +248,9 @@ void main() {
     await session.login('a@example.invalid', 'irrelevant here');
     expect(session.signedIn, isTrue);
     expect(runtime.googleState, 'Not linked to this account');
+    // A build without Google says nothing about it.
+    chooser.ready = false;
+    expect(runtime.googleState, isNull);
   });
 
   test('only a complete web client id turns the button on', () {

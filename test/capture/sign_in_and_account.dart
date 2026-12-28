@@ -38,8 +38,9 @@ void main() {
       Future<SessionController> open(
         AuthView view, {
         void Function(SessionController)? set,
+        bool google = true,
       }) async {
-        final model = SessionController(_NoGateway())
+        final model = SessionController(_NoGateway(google))
           ..email = 'sample@example.invalid';
         set?.call(model);
         await t.pumpWidget(
@@ -65,6 +66,14 @@ void main() {
         if (view == AuthView.callback) continue;
         await open(view);
         await snap(t, '$at/${view.name}');
+      }
+      for (final view in [
+        AuthView.welcome,
+        AuthView.login,
+        AuthView.register,
+      ]) {
+        await open(view, google: false);
+        await snap(t, '$at/email-only-${view.name}');
       }
       for (final (name, view, error) in [
         (
@@ -141,8 +150,10 @@ void main() {
 }
 
 class _NoGateway implements AuthGateway {
+  _NoGateway([this.googleReady = true]);
+
   @override
-  bool get googleReady => true;
+  final bool googleReady;
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

@@ -27,7 +27,7 @@ The content is made up. The pictures are drawn from the app's own pages by [a sc
 - **Alarms** that ring until they are stopped or snoozed, once or on chosen weekdays.
 - **Offline first.** Changes made without a connection are sent later. If two devices changed the same text, you decide which version stays.
 - **Several devices.** Reminders appear on all of them, alarms ring on the one you choose. You can see and end active sessions.
-- **Accounts** with email and a confirmation code, or with Google.
+- **Accounts** with email and a confirmation code. Google sign-in is built in, but not offered in version 1.0.0.
 - **Five themes**, or the light and dark mode of the phone.
 - **Export** as JSON or Markdown.
 
@@ -104,7 +104,7 @@ The project is developed on Windows 11 with Flutter 3.50.3, JDK 25 and Android S
    | --- | --- |
    | `SUPABASE_URL` | Address of the project |
    | `SUPABASE_PUBLISHABLE_KEY` | Its publishable key |
-   | `GOOGLE_WEB_CLIENT_ID` | Optional. Without it, Google sign-in is switched off |
+   | `GOOGLE_WEB_CLIENT_ID` | Optional. Without it, the app doesn’t show Google sign-in |
 
    Git ignores this file. The app accepts only the server address that is entered in the source, see [connecting the app](docs/SUPABASE_SETUP.md#7-connecting-the-app).
 
