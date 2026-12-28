@@ -14,7 +14,7 @@ abstract final class AppLinks {
   static const githubProfileUrl = 'https://github.com/AnshKaushik9';
 
   /// The public repository of the app, without a slash at the end.
-  static const repositoryUrl = '';
+  static const repositoryUrl = 'https://github.com/AnshKaushik9/Dayora';
 
   /// The signed description of the newest release, and the key that proves it:
   /// a P-256 public key as Base64 of its SubjectPublicKeyInfo. The private key
@@ -28,8 +28,12 @@ abstract final class AppLinks {
   static const updatePublicKey = kDebugMode
       ? String.fromEnvironment('DAYORA_TEST_UPDATE_PUBLIC_KEY')
       : _releasePublicKey;
-  static const _releaseManifestUrl = '';
-  static const _releasePublicKey = '';
+  static const _releaseManifestUrl =
+      'https://github.com/AnshKaushik9/Dayora/releases/latest/download/'
+      'dayora-update.json';
+  static const _releasePublicKey =
+      'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEKcP5YDOfpztCBmk6j7y5eiR5vbzi'
+      'NtYEq0eDaGP1KFG3JBurrG6X9XDDVMlVwSRIAwRD2Dvp2D5BeNrMIePCqg==';
 
   /// Both pages exist, so the app can speak of an agreement.
   static const legalPages = termsOfServiceUrl != '' && privacyPolicyUrl != '';

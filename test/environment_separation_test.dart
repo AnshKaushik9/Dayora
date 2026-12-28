@@ -17,6 +17,11 @@ void main() {
   const development = 'development.supabase.co';
   const production = 'production.supabase.co';
 
+  test('a test build knows the development server alone', () {
+    // tool/release.py searches the finished official APK for its server.
+    expect(DayoraEnvironment.hosted, contains('cowiqvkuqpyjkwalwxsd'));
+  });
+
   test('a session of one server is unknown to the other', () async {
     FlutterSecureStorage.setMockInitialValues({});
     final dev = SecureAccountStorage(development);

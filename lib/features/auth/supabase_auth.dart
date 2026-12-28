@@ -28,7 +28,12 @@ class DayoraEnvironment {
   final Uri? callbackOrigin;
   final bool local;
 
-  static const hosted = 'https://cowiqvkuqpyjkwalwxsd.supabase.co';
+  /// The only hosted server a build accepts. A release build knows production
+  /// alone and every other build development alone, so neither can reach the
+  /// accounts of the other.
+  static const hosted = kReleaseMode
+      ? 'https://ntskmkmiotxpnxpqvzme.supabase.co'
+      : 'https://cowiqvkuqpyjkwalwxsd.supabase.co';
   static const callbackPath = '/auth/callback';
 
   static DayoraEnvironment? fromBuild() {
@@ -47,7 +52,7 @@ class DayoraEnvironment {
                   ].contains(address)
             : address != hosted) ||
         !RegExp(r'^sb_publishable_[A-Za-z0-9_-]{16,}$').hasMatch(key)) {
-      throw StateError('Invalid Dayora development configuration');
+      throw StateError('Invalid Dayora server configuration');
     }
     final appLink = callback.isEmpty ? null : Uri.tryParse(callback);
     if (callback.isNotEmpty && (appLink == null || !_isHttpsOrigin(appLink))) {

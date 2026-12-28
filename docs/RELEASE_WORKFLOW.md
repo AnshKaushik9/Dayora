@@ -54,7 +54,7 @@ Public half of the update key. Its value is the text between the BEGIN and END l
 | --- | --- |
 | `config/release.json`, a copy of [`release.example.json`](../config/release.example.json), ignored by Git | repository, production server, certificate, public key |
 | [`lib/core/links.dart`](../lib/core/links.dart) | `repositoryUrl` = the repository; `_releaseManifestUrl` = the same with `/releases/latest/download/dayora-update.json`; `_releasePublicKey` |
-| [`supabase_auth.dart`](../lib/features/auth/supabase_auth.dart) | `hosted` = the production server |
+| [`supabase_auth.dart`](../lib/features/auth/supabase_auth.dart) | `hosted` for release builds = the production server |
 | `config/dayora.prod.local.json`, ignored by Git | address, publishable key and Google client of production |
 | `links.dart`, once they exist | `termsOfServiceUrl`, `privacyPolicyUrl`, `websiteUrl`, `websiteDownloadUrl` |
 

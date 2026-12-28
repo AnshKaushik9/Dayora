@@ -13,6 +13,8 @@ How to set up a Supabase project for Dayora, for development or production. The 
 
 Create a project on [supabase.com](https://supabase.com). The region cannot be changed later. Free projects [pause after about a week of low activity](https://supabase.com/docs/guides/platform/free-project-pausing) and have no backups to download, so production needs a paid plan or a tried backup of your own.
 
+The options "automatic grants" off and "automatic RLS" on fit. Dayora puts nothing into `public`, grants every right by name, and forces row level security itself.
+
 The command line is pinned in this repository:
 
 ```powershell
@@ -112,7 +114,7 @@ For an app that is open to everybody, Google asks for a home page and a privacy 
 
 The app starts only with the server that is entered in the source. This keeps a wrong configuration from sending data to another project.
 
-1. Enter `https://<ref>.supabase.co` as `hosted` in [`supabase_auth.dart`](../lib/features/auth/supabase_auth.dart).
+1. Enter `https://<ref>.supabase.co` as `hosted` in [`supabase_auth.dart`](../lib/features/auth/supabase_auth.dart). There are two: a release build accepts only production, every other build only development.
 2. Put address, publishable key and Google client into the [configuration file](SETUP.md#configuration).
 
 On the phone, session, device secret, database and pictures are stored under the name of the server. A session or an unsent change of one project is therefore never used with another one, and a server refuses the sessions of another project. A test guards this: `test/environment_separation_test.dart`.

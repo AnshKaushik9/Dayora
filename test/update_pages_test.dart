@@ -338,11 +338,11 @@ void main() {
     await t.tap(find.text('Check for updates'));
     expect(updater.taps, ['download', 'check']);
 
+    expect(find.text('GitHub repository'), findsOneWidget);
     // Pages that do not exist are neither opened nor agreed to.
     await t.ensureVisible(find.text('Terms of Service'));
     await t.pumpAndSettle();
     expect(find.widgetWithText(Pill, 'Not available yet'), findsNWidgets(2));
-    expect(find.text('GitHub repository'), findsNothing);
     await t.tap(find.text('Terms of Service'));
     await t.pumpAndSettle();
     expect(find.byType(SnackBar), findsNothing);

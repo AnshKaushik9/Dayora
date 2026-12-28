@@ -51,10 +51,10 @@ Debug, with the development project:
 flutter build apk --debug --dart-define-from-file=config/dayora.dev.local.json --android-project-arg=kotlin.incremental=false
 ```
 
-Release mode, unsigned, about three and a half minutes:
+Release mode, unsigned, about three and a half minutes. It accepts only the production server, every other build only the development server, so it needs its own file, `config/dayora.prod.local.json`:
 
 ```powershell
-flutter build apk --release --dart-define-from-file=config/dayora.dev.local.json --android-project-arg=kotlin.incremental=false
+flutter build apk --release --dart-define-from-file=config/dayora.prod.local.json --android-project-arg=kotlin.incremental=false
 ```
 
 - The result is in `build/app/outputs/flutter-apk/`. Move builds that matter to another place; `flutter clean` deletes `build/`.
