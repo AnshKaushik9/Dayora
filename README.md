@@ -8,7 +8,7 @@
 
 Dayora keeps notes, checklists, reminders and alarms in one app. Everything is stored on the phone first, so it works without a connection, and is synchronized between your devices when there is one. Alarms are handled by a native Android component and ring even when the app is closed.
 
-> **Status:** version 1.0.0 is being prepared. There is no public release yet.
+> **Version 1.0.0** is the first public release. [Download the latest version](../../releases/latest)
 
 ## Screenshots
 
@@ -37,9 +37,7 @@ Android 8.0 (API level 26) or later. Dayora needs an account, and a connection f
 
 ## Installation
 
-No version has been published yet. When the first one is available:
-
-1. Open [Releases](../../releases) and download `Dayora.apk` from the latest release.
+1. Open the [latest release](../../releases/latest) and download `Dayora.apk`.
 2. Open the file. Android asks once whether your browser may install apps.
 3. Start Dayora and create an account.
 
@@ -48,6 +46,10 @@ Download Dayora only from the releases of this repository. Every release names t
 ## Updates
 
 Dayora looks for a new version about once a day while it is open. You can also check under **Settings > About Dayora > Check for updates**. Nothing is downloaded or installed without your confirmation, and notes, reminders and alarms stay on the phone during an update. Before an APK is installed, the app checks its signature, checksum and certificate. [How updates work](docs/APP_UPDATE_SYSTEM.md)
+
+## Your data
+
+The server stores your email address, your name, notes, reminders and alarms, the names of your devices, and the time and country of each sign-in. **Settings > Profile and account > Delete account** deletes the account and its data. There is no privacy policy yet; it will come with the website.
 
 ## Known limitations
 

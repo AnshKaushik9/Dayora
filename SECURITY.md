@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release receives corrections. No version has been released yet.
+Only the latest release receives corrections.
 
 ## Reporting a vulnerability
 

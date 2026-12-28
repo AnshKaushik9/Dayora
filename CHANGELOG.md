@@ -2,9 +2,9 @@
 
 All notable changes of the published versions. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), the version numbers follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-29
 
-Planned as 1.0.0, the first public version.
+The first public version.
 
 ### Added
 

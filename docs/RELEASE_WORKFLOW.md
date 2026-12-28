@@ -1,6 +1,6 @@
 # Release workflow
 
-How a version of Dayora reaches phones through GitHub Releases. The script is tested with throwaway keys and a local server. No release has been published yet. How the app handles updates: [app updates](APP_UPDATE_SYSTEM.md).
+How a version of Dayora reaches phones through GitHub Releases. The first release was 1.0.0. How the app handles updates: [app updates](APP_UPDATE_SYSTEM.md).
 
 Rules:
 
@@ -14,7 +14,7 @@ Rules:
 
 ### 1. The repository
 
-Source code and releases are in the same repository, `https://github.com/AnshKaushik9/Dayora`. It is private during the preparation and becomes public at the launch.
+Source code and releases are in the same repository, `https://github.com/AnshKaushik9/Dayora`. It was private during the preparation and became public at the launch of 1.0.0.
 
 - **It has to be public before the first APK is handed out.** The app reads releases without signing in, and GitHub shows those of a private repository only to people with access.
 - Under Settings, Releases, switch on **release immutability** before the first release. Files and tag of a published release can then no longer be changed: [GitHub](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases). The app needs exactly this, because the manifest names a fixed file and checksum.
