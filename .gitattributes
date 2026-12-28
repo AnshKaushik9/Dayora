@@ -1,0 +1,26 @@
+* text=auto
+*.dart text eol=lf
+*.kt text eol=lf
+*.kts text eol=lf
+*.xml text eol=lf
+*.properties text eol=lf
+*.sql text eol=lf
+*.ts text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.jsonc text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+LICENSE text eol=lf
+NOTICE text eol=lf
+*.ps1 text eol=lf
+android/gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary
+*.webp binary
+*.ttf binary
+
+# Texts that stay exactly as they are: a license, and migrations that were applied.
+assets/fonts/OFL.txt -whitespace
+supabase/migrations/*.sql whitespace=-blank-at-eof

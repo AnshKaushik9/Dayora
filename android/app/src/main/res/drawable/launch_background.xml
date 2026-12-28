@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Start screen up to Android 11. From Android 12 on the system draws its own with the app icon. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/launch_background"/>
+    <!-- Not a bitmap element: that cannot show an adaptive icon. -->
+    <item
+        android:width="112dp"
+        android:height="112dp"
+        android:drawable="@mipmap/ic_launcher"
+        android:gravity="center"/>
+</layer-list>

@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/YOUR-NAME/YOUR-REPOSITORY",
+  "server": "https://YOUR-PRODUCTION-PROJECT-REF.supabase.co",
+  "signingCertificateSha256": "SHA-256-OF-THE-APK-SIGNING-CERTIFICATE",
+  "updatePublicKey": "BASE64-OF-THE-P-256-PUBLIC-KEY"
+}

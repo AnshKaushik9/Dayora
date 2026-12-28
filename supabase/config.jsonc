@@ -1,0 +1,74 @@
+// Disposable local project. No hosted project is linked.
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "dayora-local-db23",
+  "api": {
+    "enabled": true,
+    "port": 55431,
+    "schemas": [
+      "dayora_api"
+    ],
+    "extra_search_path": [
+      "extensions"
+    ],
+    "max_rows": 1000
+  },
+  "db": {
+    "port": 55432,
+    "shadow_port": 55430,
+    "major_version": 17,
+    "seed": {
+      "enabled": false
+    }
+  },
+  "studio": {
+    "enabled": false
+  },
+  "local_smtp": {
+    "enabled": true,
+    "port": 55434
+  },
+  "auth": {
+    "enabled": true,
+    "site_url": "http://127.0.0.1:55431",
+    "enable_signup": true,
+    "enable_anonymous_sign_ins": false,
+    "email": {
+      "enabled": true,
+      "enable_confirmations": true,
+      "template": {
+        "confirmation": {
+          "subject": "Verify your Dayora email",
+          "content_path": "./supabase/templates/dayora_confirmation.html"
+        },
+        "recovery": {
+          "subject": "Reset your Dayora password",
+          "content_path": "./supabase/templates/dayora_recovery.html"
+        }
+      }
+    }
+  },
+  "storage": {
+    "enabled": false
+  },
+  "realtime": {
+    "enabled": false
+  },
+  "analytics": {
+    "enabled": false
+  },
+  "edge_runtime": {
+    "enabled": false
+  },
+  "functions": {
+    "dayora-account-delete": {
+      "verify_jwt": false
+    },
+    "dayora-maintenance": {
+      "verify_jwt": false
+    },
+    "dayora-sign-in-notice": {
+      "verify_jwt": false
+    }
+  }
+}

@@ -1,0 +1,19 @@
+Dayora
+Copyright 2026 Ansh Kaushik
+
+The source code is licensed under the Apache License, Version 2.0.
+See the file LICENSE.
+
+The name Dayora, the wordmark and the app icon are not part of this license.
+Their terms are in the file BRANDING.md. They are in these places and must be
+replaced in versions of the app that others publish:
+
+  assets/branding/
+  android/app/src/main/res/drawable-nodpi/dayora_v4.png
+  android/app/src/main/res/mipmap-*/
+  supabase/functions/dayora-sign-in-notice/logo.ts
+
+Fonts and symbols of others have their own licenses:
+
+  DM Sans                    SIL Open Font License 1.1, assets/fonts/OFL.txt
+  Material Symbols Outlined  Apache License 2.0, assets/icons/LICENSE.txt
